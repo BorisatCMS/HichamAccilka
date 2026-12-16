@@ -25,6 +25,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Port of the borisatcms cname plugin (.quartz/plugins/cname/src/emitter.ts):
+      # read baseUrl, take the bare domain name and write it to a CNAME file.
+      # A *.github.io address is GitHub Pages' own address and needs no CNAME.
+      - name: Generate CNAME from baseUrl
+        run: |
+          baseUrl=$(sed -n 's/^baseUrl:[[:space:]]*//p' site.config.yaml | tr -d "\"' \r")
+          domain=${baseUrl#*://}
+          domain=${domain%%/*}
+          if [ -z "$domain" ]; then
+            echo "::warning::CNAME step requires baseUrl to be set in site.config.yaml"
+          elif [[ "$domain" == *.github.io ]]; then
+            echo "baseUrl is a GitHub Pages address ($domain); no CNAME written"
+          else
+            echo "$domain" > site/CNAME
+            echo "Wrote site/CNAME: $domain"
+          fi
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
