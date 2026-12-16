@@ -4,9 +4,11 @@
 # the deploy workflow reads it and decides whether to write a CNAME file.
 #
 # - A *.github.io address (GitHub Pages' own address): no CNAME is written.
-#   The address comes from the GitHub account and repository name, so
-#   hichamaccilka.github.io needs an account "hichamaccilka" with a
-#   repository named "hichamaccilka.github.io".
+#   The address comes from the GitHub account and repository name. This
+#   repository is BorisatCMS/HichamAccilka, so its address is
+#   borisatcms.github.io/HichamAccilka (GitHub forwards it to
+#   borisatcms.com/HichamAccilka, because the account's main site uses
+#   borisatcms.com).
 # - Your own domain (for example accilka.com): the workflow writes it to a
 #   CNAME file, the same way the cname plugin does for borisatcms.com.
-baseUrl: hichamaccilka.github.io
+baseUrl: borisatcms.github.io/HichamAccilka
